@@ -1,6 +1,6 @@
 /* Wallet-PRO 3.1.0: precache verificata, navigazione protetta, offline. */
-const CACHE_NAME = 'wallet-pro-v414-onesignal-20261127';
-const ESSENTIAL = ["./onesignal-config.js", "./apple-touch-icon.png", "./icon-512.png", "./manifest.json", "./icon-192.png", "./index.html", "./vendor/tesseract-core.wasm.js", "./vendor/Tesseract-Core-4.0.4-LICENSE", "./vendor/pdf.worker.mjs", "./vendor/tesseract.min.js.LICENSE.txt", "./vendor/tesseract.min.js", "./vendor/Tesseract-4.1.4-LICENSE.md", "./vendor/SheetJS-0.20.3-LICENSE", "./vendor/worker.min.js", "./vendor/xlsx.full.min.js", "./vendor/tesseract-core.wasm", "./vendor/pdf.mjs", "./vendor/worker.min.js.LICENSE.txt", "./vendor/lang/ita.traineddata.gz", "./vendor/lang/eng.traineddata.gz", "./vendor/lang/Tessdata-Fast-COPYRIGHT.txt"];
+const CACHE_NAME = 'wallet-pro-v416-onesignal-20261127';
+const ESSENTIAL = ["./assets/onesignal-config.js", "./assets/notifiche-locali.js", "./apple-touch-icon.png", "./icon-512.png", "./manifest.json", "./icon-192.png", "./index.html", "./vendor/tesseract-core.wasm.js", "./vendor/Tesseract-Core-4.0.4-LICENSE", "./vendor/pdf.worker.mjs", "./vendor/tesseract.min.js.LICENSE.txt", "./vendor/tesseract.min.js", "./vendor/Tesseract-4.1.4-LICENSE.md", "./vendor/SheetJS-0.20.3-LICENSE", "./vendor/worker.min.js", "./vendor/xlsx.full.min.js", "./vendor/tesseract-core.wasm", "./vendor/pdf.mjs", "./vendor/worker.min.js.LICENSE.txt", "./vendor/lang/ita.traineddata.gz", "./vendor/lang/eng.traineddata.gz", "./vendor/lang/Tessdata-Fast-COPYRIGHT.txt"];
 const OPTIONAL = ['./','./manifest.json','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
 const ROOT = new URL('./', self.registration.scope);
 const HOME = new URL('index.html', ROOT).pathname;
@@ -27,7 +27,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET')return;
- if(new URL(req.url).pathname.endsWith('/OneSignalSDKWorker.js'))return;
+ if(new URL(req.url).pathname.endsWith('/OneSignalSDKWorker.js')||new URL(req.url).pathname.endsWith('/version.json')||new URL(req.url).searchParams.has('walletpro_check'))return;
  const url=new URL(req.url);
  if(url.origin!==self.location.origin || !url.pathname.startsWith(ROOT.pathname))return;
  if(req.mode==='navigate'){

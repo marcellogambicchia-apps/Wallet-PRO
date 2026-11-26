@@ -1,1 +1,2 @@
-Wallet-PRO 4.1.4 — ripristino spunta OneSignal. Configurazione e worker originali 3.1.0 invariati. Attende la conferma reale della sottoscrizione; nessuna falsa conferma offline. Richiede verifica su iPhone con Internet e invio push dalla dashboard OneSignal. Nessuna modifica al microfono. Conservare backup e stesso URL GitHub Pages.
+Wallet-PRO 4.1.6
+SDK config e worker identici a 3.1.0. Modulo notifiche separato; adattatore alla inizializzazione DB moderna; preferenza distinta dall’iscrizione reale. Non è una copia letterale dell’intero modulo notifiche 3.1.0: conserva le scadenze settimanali e la gestione locale moderna. Test push reale su iPhone necessario. Backup prima della pubblicazione; non cancellare i dati del browser.
