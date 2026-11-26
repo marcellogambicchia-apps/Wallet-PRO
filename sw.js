@@ -1,5 +1,5 @@
 /* Wallet-PRO 3.1.0: precache verificata, navigazione protetta, offline. */
-const CACHE_NAME = 'wallet-pro-v413-onesignal-20261127';
+const CACHE_NAME = 'wallet-pro-v414-onesignal-20261127';
 const ESSENTIAL = ["./onesignal-config.js", "./apple-touch-icon.png", "./icon-512.png", "./manifest.json", "./icon-192.png", "./index.html", "./vendor/tesseract-core.wasm.js", "./vendor/Tesseract-Core-4.0.4-LICENSE", "./vendor/pdf.worker.mjs", "./vendor/tesseract.min.js.LICENSE.txt", "./vendor/tesseract.min.js", "./vendor/Tesseract-4.1.4-LICENSE.md", "./vendor/SheetJS-0.20.3-LICENSE", "./vendor/worker.min.js", "./vendor/xlsx.full.min.js", "./vendor/tesseract-core.wasm", "./vendor/pdf.mjs", "./vendor/worker.min.js.LICENSE.txt", "./vendor/lang/ita.traineddata.gz", "./vendor/lang/eng.traineddata.gz", "./vendor/lang/Tessdata-Fast-COPYRIGHT.txt"];
 const OPTIONAL = ['./','./manifest.json','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
 const ROOT = new URL('./', self.registration.scope);

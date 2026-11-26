@@ -1,7 +1,1 @@
-Wallet-PRO 4.1.3 — sostituire i file nella root GitHub Pages mantenendo lo stesso URL. Fare prima un backup.
-Opzioni: Attiva OneSignal (interruttore diretto); richiede HTTPS, Internet e su iPhone PWA sulla Home, iOS 16.4+. Conservato App ID precedente e worker separato. Avvisi locali invariati; push programmato a app chiusa non incluso.
-Microfono chat: Web Speech API se supportata; può usare servizi remoti del browser, con conferma esplicita. Se non supportata, usare dettatura tastiera.
-Barra superiore: black-translucent e safe area esistente. Su iOS il colore delle icone di stato non è controllabile dinamicamente in modo affidabile; può richiedere reinstallazione del collegamento Home (non cancellare dati Safari, fare backup prima).
-Collaudo effettivo su iPhone e OneSignal necessario.
-
-OneSignal: configurazione SDK e worker originali 3.1.0, ripristino gestione iscrizione precedente con stato effettivo e timeout. Collaudo push reale necessario.
+Wallet-PRO 4.1.4 — ripristino spunta OneSignal. Configurazione e worker originali 3.1.0 invariati. Attende la conferma reale della sottoscrizione; nessuna falsa conferma offline. Richiede verifica su iPhone con Internet e invio push dalla dashboard OneSignal. Nessuna modifica al microfono. Conservare backup e stesso URL GitHub Pages.
