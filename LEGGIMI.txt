@@ -1,0 +1,7 @@
+Wallet-PRO 4.1.1 — OneSignal
+Sostituire i file nella root GitHub Pages mantenendo lo stesso URL. Fare prima un backup.
+Opzioni > Notifiche: attivare notifiche sul dispositivo, concedere il permesso. Su iPhone: iOS 16.4+ e web app sulla Home.
+App ID recuperato dalla 3.1.0; verificare dominio e configurazione del worker nella dashboard OneSignal. Worker push separato con scope onesignal/; PWA offline mantiene sw.js.
+Il tasto prova controlla iscrizione: inviare una vera push dalla dashboard OneSignal.
+Avvisi scadenze un giorno prima all’apertura, anche per scadenze P.A. Nessuna pianificazione push automatica a app chiusa: richiede un servizio esterno autenticato, non incluso. Nessuna chiave REST nel browser. Il servizio push tratta identificativi e metadati del dispositivo; non gli vengono inviati movimenti o documenti dal codice applicativo.
+Collaudo live su GitHub e iPhone necessario.
