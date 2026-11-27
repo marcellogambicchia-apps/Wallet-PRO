@@ -1,4 +1,4 @@
-/* Wallet-PRO 5.0.6: diagnostic observers only; no financial data or subscription identifiers recorded. */
+/* Wallet-PRO 5.0.7: diagnostic observers only; no financial data or subscription identifiers recorded. */
 (function(){'use strict';
  const events=[];let sdk=null,workers=[],probe='non eseguito';
  const root=new URL('./',location.href);
@@ -7,7 +7,7 @@
  function sdkEvent(e){if(e.target?.id==='wpOneSignalSDK')mark(e.type==='load'?'SDK caricato':'SDK non caricato',e.type);}
  document.addEventListener('load',sdkEvent,true);document.addEventListener('error',sdkEvent,true);
  document.addEventListener('securitypolicyviolation',e=>mark('CSP: '+e.violatedDirective,e.blockedURI));
- function snapshot(){const sub=sdk?.User?.PushSubscription;return {versione:'5.0.6',online:navigator.onLine,https:window.isSecureContext,standalone:!!(navigator.standalone||window.matchMedia?.('(display-mode: standalone)').matches),permesso:typeof Notification==='undefined'?'non supportato':Notification.permission,iscrizione:sub?.optedIn??null,idPresente:!!sub?.id,tokenPresente:!!sub?.token,workerHTTP:probe,workers,events:events.slice()};}
+ function snapshot(){const sub=sdk?.User?.PushSubscription;return {versione:'5.0.7',online:navigator.onLine,https:window.isSecureContext,standalone:!!(navigator.standalone||window.matchMedia?.('(display-mode: standalone)').matches),permesso:typeof Notification==='undefined'?'non supportato':Notification.permission,iscrizione:sub?.optedIn??null,idPresente:!!sub?.id,tokenPresente:!!sub?.token,workerHTTP:probe,workers,events:events.slice()};}
  async function bounded(p){let t;try{return await Promise.race([p,new Promise((_,reject)=>{t=setTimeout(()=>reject(Error('Timeout diagnostica')),6000)})]);}finally{clearTimeout(t);}}
  async function check(){
   if(navigator.serviceWorker)try{const regs=await bounded(navigator.serviceWorker.getRegistrations());workers=regs.filter(r=>r.scope.startsWith(root.href)).map(r=>({scope:new URL(r.scope).pathname,active:r.active?new URL(r.active.scriptURL||r.scope).pathname:null,waiting:!!r.waiting,installing:!!r.installing}));}catch(e){mark('Lettura worker fallita',e.message||e);}

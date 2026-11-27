@@ -1,14 +1,16 @@
-PATCH — soltanto per aggiornare 5.0.5 originale.
+PATCH DA 5.0.6 ORIGINALE — solo cinque file applicativi da sostituire.
 
-Wallet-PRO 5.0.6 — correzione mirata CSP OneSignal (candidata al collaudo)
-Base: 5.0.5. Nessun Vite, nessuna compilazione.
-Il DEBUG reale iPhone 5.0.5 segnala CSP: script-src-elem, https://api.onesignal.com immediatamente dopo OneSignal.init. Autorizzata esclusivamente questa origine aggiuntiva in script-src; hash inline, divieto eventi inline e altre direttive conservati. App ID, parametri init, worker push, manifest e moduli finanziari invariati. L'autorizzazione permette l'esecuzione di script di tale origine nel contesto dell'app: è una scelta di fiducia necessaria al servizio push, non un audit completo di sicurezza.
+Wallet-PRO 5.0.7 — candidata al collaudo, base 5.0.6 originale.
+Nessuna migrazione a Vite. Nessun dato personale o PDF di prova incluso.
+Backup: formato interno invariato, JSON con estensione .json e backup cifrato .lanna (AES-GCM); nomi Wallet-PRO. Dopo preparazione selezionare Scarica o Condividi/Salva su File con un secondo tocco. Non considerare una esportazione avviata una prova che il file sia stato salvato. Controllare il file in File; il promemoria usa l’ultima esportazione avviata. Ripristino: verifica automatica della struttura e dell’integrità, sostituisce i dati per backup completi correnti; nessuna fusione generale. File .txt eventualmente selezionabili per ripristino JSON, il contenuto viene verificato. Le operazioni tecniche sono nascoste dal menu, persistenza richiesta automaticamente se disponibile, preparazione offline automatica online salvo risparmio dati. Il DEBUG mostra lo stato. La persistenza può essere negata dal browser.
+Cedolini: classificazione con segnali combinati, anche su più pagine; data valuta separata dalla competenza, estrazione coordinate dei campi previdenziali/fiscali/TFR, celle vuote non inventate. Nessun valore del cedolino di test precaricato. L’assistente continua a usare le chiavi esistenti; i nuovi campi sono disponibili nella scheda, non tutti i possibili comandi P.A. sono stati collaudati.
+OneSignal: impostazioni e worker invariati; solo numero di versione diagnostico aggiornato. CSP mantenuta.
 
-Prima di aggiornare esporta un backup JSON e conserva il repository precedente. Non cancellare i dati Safari, non disinstallare la PWA, non cambiare le impostazioni del pannello OneSignal.
-Da 5.0.5 originale, pubblica questi quattro file nello stesso commit, mantenendo i percorsi:
+Prima di aggiornare conserva il repository 5.0.6 e un backup esterno verificato; se l'esportazione non funziona, conserva l'app installata e non cancellare i dati Safari. Non disinstallare la PWA. Pubblica i cinque file applicativi nello stesso commit, mantenendo i percorsi:
 index.html
 sw.js
 version.json
+assets/protezione-locale-5.0.0.js
 assets/onesignal-config-5.0.0.js
-Attendi il completamento del deployment GitHub Pages, apri la PWA online e verifica che la testata riporti 5.0.6. Vai in Opzioni > Notifiche > Verifica OneSignal. Se pronto, attiva le notifiche sul dispositivo e concedi l'autorizzazione. Controlla Impostazioni > Notifiche su iPhone e invia una notifica di prova da OneSignal.
-Se fallisce, apri DEBUG (cinque tocchi sulla versione) e copia la sezione OneSignal. Il collaudo su iPhone e la ricezione reale restano da verificare.
+Attendi il deployment GitHub Pages; apri online e controlla la versione 5.0.7.
+Prova il cedolino di gennaio 2025, poi esporta un JSON e un cifrato, verifica nome/estensione e presenza nel sistema File. Testa il ripristino in una copia di prova o dopo backup verificato della destinazione. Controlla OneSignal e tastiera sul dispositivo. Non sostituire i file originali con una versione non collaudata su un'installazione priva di backup.
