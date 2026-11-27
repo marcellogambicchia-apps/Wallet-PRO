@@ -1,0 +1,19 @@
+PATCH GITHUB — solo per 5.0.4 originale.
+
+Wallet-PRO 5.0.5 — aggiornamento diagnostico notifiche (candidato)
+PWA HTML/CSS/JavaScript, GitHub Pages; nessun Vite o compilazione.
+
+La configurazione originale 3.1.0 conserva App ID, serviceWorkerPath, scope, notifyButton e allowLocalhostAsSecureOrigin. OneSignalSDKWorker.js è identico byte per byte all'archivio originale fornito. Non vengono cancellati database, registrazioni push o dati Safari. La CSP resta restrittiva, con gli hash aggiornati. Non è confermata la causa del Timeout su iPhone.
+La spunta è attiva soltanto con permesso concesso, optedIn, ID e token presenti. La preferenza precedente non viene cancellata in caso di Timeout dell'SDK. Il modulo recente conserva scadenze settimanali, avvisi locali e reset, anziché sostituirlo integralmente con quello più vecchio.
+
+PRIMA: esporta il backup JSON fuori dall'app. Non disinstallare la PWA. Non modificare la configurazione OneSignal sul pannello. Per aggiornare una 5.0.4 originale, sostituisci i cinque file applicativi della patch nello stesso commit, mantenendo percorsi e nomi:
+index.html
+sw.js
+version.json
+assets/onesignal-config-5.0.0.js
+assets/notifiche-locali-5.0.0.js
+Non serve sostituire OneSignalSDKWorker.js se è già quello originale. Verifica che il deployment Pages sia completato e che la testata riporti 5.0.5.
+
+COLLAUDO: apri Wallet-PRO dalla Home dell'iPhone online. Vai in Opzioni > Notifiche e premi Verifica OneSignal. Se OneSignal è pronto, attiva Notifiche sul dispositivo e accetta il permesso. Se la verifica fallisce, tocca cinque volte il numero di versione nella testata, copia il DEBUG e condividi la sezione OneSignal (contiene eventi di caricamento/init/CSP, stato permesso, worker HTTP/scope, presenza ID/token, non i valori ID/token). Controlla eventuali informazioni personali prima di condividerla. Non cancellare cache o storage, non cambiare App ID o scope. Il test di una notifica reale va eseguito dalla dashboard OneSignal quando l'iscrizione è confermata.
+
+LIMITI: non ho verificato la ricezione reale, né la causa del Timeout su Safari fisico. I test sono statici e simulati. Questa release non è ancora una versione stabile.
