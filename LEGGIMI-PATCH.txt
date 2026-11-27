@@ -1,19 +1,14 @@
-PATCH GITHUB — solo per 5.0.4 originale.
+PATCH — soltanto per aggiornare 5.0.5 originale.
 
-Wallet-PRO 5.0.5 — aggiornamento diagnostico notifiche (candidato)
-PWA HTML/CSS/JavaScript, GitHub Pages; nessun Vite o compilazione.
+Wallet-PRO 5.0.6 — correzione mirata CSP OneSignal (candidata al collaudo)
+Base: 5.0.5. Nessun Vite, nessuna compilazione.
+Il DEBUG reale iPhone 5.0.5 segnala CSP: script-src-elem, https://api.onesignal.com immediatamente dopo OneSignal.init. Autorizzata esclusivamente questa origine aggiuntiva in script-src; hash inline, divieto eventi inline e altre direttive conservati. App ID, parametri init, worker push, manifest e moduli finanziari invariati. L'autorizzazione permette l'esecuzione di script di tale origine nel contesto dell'app: è una scelta di fiducia necessaria al servizio push, non un audit completo di sicurezza.
 
-La configurazione originale 3.1.0 conserva App ID, serviceWorkerPath, scope, notifyButton e allowLocalhostAsSecureOrigin. OneSignalSDKWorker.js è identico byte per byte all'archivio originale fornito. Non vengono cancellati database, registrazioni push o dati Safari. La CSP resta restrittiva, con gli hash aggiornati. Non è confermata la causa del Timeout su iPhone.
-La spunta è attiva soltanto con permesso concesso, optedIn, ID e token presenti. La preferenza precedente non viene cancellata in caso di Timeout dell'SDK. Il modulo recente conserva scadenze settimanali, avvisi locali e reset, anziché sostituirlo integralmente con quello più vecchio.
-
-PRIMA: esporta il backup JSON fuori dall'app. Non disinstallare la PWA. Non modificare la configurazione OneSignal sul pannello. Per aggiornare una 5.0.4 originale, sostituisci i cinque file applicativi della patch nello stesso commit, mantenendo percorsi e nomi:
+Prima di aggiornare esporta un backup JSON e conserva il repository precedente. Non cancellare i dati Safari, non disinstallare la PWA, non cambiare le impostazioni del pannello OneSignal.
+Da 5.0.5 originale, pubblica questi quattro file nello stesso commit, mantenendo i percorsi:
 index.html
 sw.js
 version.json
 assets/onesignal-config-5.0.0.js
-assets/notifiche-locali-5.0.0.js
-Non serve sostituire OneSignalSDKWorker.js se è già quello originale. Verifica che il deployment Pages sia completato e che la testata riporti 5.0.5.
-
-COLLAUDO: apri Wallet-PRO dalla Home dell'iPhone online. Vai in Opzioni > Notifiche e premi Verifica OneSignal. Se OneSignal è pronto, attiva Notifiche sul dispositivo e accetta il permesso. Se la verifica fallisce, tocca cinque volte il numero di versione nella testata, copia il DEBUG e condividi la sezione OneSignal (contiene eventi di caricamento/init/CSP, stato permesso, worker HTTP/scope, presenza ID/token, non i valori ID/token). Controlla eventuali informazioni personali prima di condividerla. Non cancellare cache o storage, non cambiare App ID o scope. Il test di una notifica reale va eseguito dalla dashboard OneSignal quando l'iscrizione è confermata.
-
-LIMITI: non ho verificato la ricezione reale, né la causa del Timeout su Safari fisico. I test sono statici e simulati. Questa release non è ancora una versione stabile.
+Attendi il completamento del deployment GitHub Pages, apri la PWA online e verifica che la testata riporti 5.0.6. Vai in Opzioni > Notifiche > Verifica OneSignal. Se pronto, attiva le notifiche sul dispositivo e concedi l'autorizzazione. Controlla Impostazioni > Notifiche su iPhone e invia una notifica di prova da OneSignal.
+Se fallisce, apri DEBUG (cinque tocchi sulla versione) e copia la sezione OneSignal. Il collaudo su iPhone e la ricezione reale restano da verificare.
